@@ -3,7 +3,7 @@
   "number": 1,
   "title": "Information representation and multimedia",
   "description": "A number system uses a base and positional weights. Denary has base 10 and digits 0–9; the columns are powers of ten. Thus 31421 means 3 × 10^4 + 1 × 10^3 + 4 × 10^2 + 2 × 10 + 1. Binary has base 2 and uses onl…",
-  "source": "downloads/Chapter_01_Information_Representation_Multimedia_EN.docx",
+  "source": "sources/Chapter_01_Information_Representation_Multimedia_EN.docx",
   "imageCount": 5,
   "tableCount": 5,
   "sections": [

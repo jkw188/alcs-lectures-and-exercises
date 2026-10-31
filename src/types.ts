@@ -11,7 +11,7 @@ export type Chapter = {
   number: number;
   title: string;
   description: string;
-  source: string;
+  source: string; // Local source metadata, never a public download URL.
   imageCount: number;
   tableCount: number;
   sections: Section[];

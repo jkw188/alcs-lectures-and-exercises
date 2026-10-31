@@ -3,7 +3,7 @@
   "number": 4,
   "title": "Processor Fundamentals",
   "description": "A Von Neumann computer stores program instructions and data in the same main memory. A program is loaded into memory before it runs; the CPU can fetch its instructions directly rather than requiring an operator…",
-  "source": "downloads/Chapter_04_Processor_Fundamentals_EN.docx",
+  "source": "sources/Chapter_04_Processor_Fundamentals_EN.docx",
   "imageCount": 3,
   "tableCount": 17,
   "sections": [

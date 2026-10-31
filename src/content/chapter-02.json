@@ -3,7 +3,7 @@
   "number": 2,
   "title": "Communication",
   "description": "A computer network connects nodes to exchange data and share resources using agreed protocols. A node can be a computer, printer, server or another device. A protocol is a set of rules followed by sender and re…",
-  "source": "downloads/Chapter_02_Communication_EN.docx",
+  "source": "sources/Chapter_02_Communication_EN.docx",
   "imageCount": 8,
   "tableCount": 5,
   "sections": [

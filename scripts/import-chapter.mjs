@@ -131,21 +131,12 @@ const chapter = {
   title: titleArg,
   description:
     sections.find((s) => s.kind === "lesson")?.text.slice(0, 210) + "…",
-  source: `downloads/${path.basename(source)}`,
+  source: `sources/${path.basename(source)}`,
   imageCount,
   tableCount: $("table").length,
   sections,
 };
 await fs.writeFile(`src/content/${id}.json`, JSON.stringify(chapter, null, 2));
-await fs.mkdir("public/downloads", { recursive: true });
-if (
-  path.resolve(source) !==
-  path.resolve("public/downloads", path.basename(source))
-)
-  await fs.copyFile(
-    source,
-    path.join("public/downloads", path.basename(source)),
-  );
 console.log(
   `${id}: ${sections.filter((s) => s.kind === "lesson").length} lessons, ${imageCount} images, ${chapter.tableCount} tables.`,
 );

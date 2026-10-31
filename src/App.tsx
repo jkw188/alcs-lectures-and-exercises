@@ -7,7 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Check,
-  Download,
   Menu,
   X,
   GraduationCap,
@@ -478,12 +477,6 @@ function App() {
                 </button>
               ))}
             </nav>
-            {chapter.sections.every((s) => isSectionAvailable(chapter.id, s)) && (
-              <a className="download-link" href={asset(chapter.source)} download>
-                <Download size={16} />
-                Download chapter DOCX
-              </a>
-            )}
           </aside>
           <main className="reader-main" id="main-content" tabIndex={-1}>
             {section && (

@@ -13,7 +13,9 @@ for (const file of files) {
     c.sections.some((s) => s.kind === "lesson"),
     "Chapter has no lessons",
   );
-  await fs.access(`public/${c.source}`);
+  // Source DOCX files stay local; deployment only needs the imported content.
+  assert.equal(typeof c.source, "string", `${c.id}: missing source metadata`);
+  assert(c.source.trim(), `${c.id}: empty source metadata`);
   let images = 0,
     tables = 0;
   const sections = new Set();

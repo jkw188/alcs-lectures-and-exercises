@@ -31,10 +31,12 @@ Không mở trực tiếp `index.html` bằng `file://`. Không cần database h
 - Trang đọc với sidebar 12 chủ đề, nút Previous/Next và các tab học/đề/đáp án.
 - Tìm toàn văn trong lý thuyết, câu hỏi và lời giải (`Ctrl+K` hoặc `Cmd+K`).
 - Đánh dấu hoàn thành, ghi chú riêng từng chủ đề, giao diện sáng/tối.
-- Tải DOCX tiếng Anh gốc; CSS hỗ trợ in trang nội dung đang mở.
+- CSS hỗ trợ in trang nội dung đang mở. DOCX gốc chỉ giữ tại máy giáo viên, không phát hành trên website.
 - Responsive, menu mục lục cho màn hình nhỏ, bảng cuộn ngang.
 
-Tiến độ, ghi chú và theme được lưu trong localStorage của trình duyệt hiện tại. Chưa có đồng bộ tài khoản hoặc chấm điểm tự động. Hai tab Practice answers và Paper answers mặc định bị vô hiệu hóa; đáp án chưa mở cũng không xuất hiện trong tìm kiếm, điều hướng Previous/Next hoặc khi mở URL trực tiếp. Nút tải DOCX tạm ẩn khi chương còn phần đáp án chưa mở, vì file gốc chứa cả lời giải.
+Tiến độ, ghi chú và theme được lưu trong localStorage của trình duyệt hiện tại. Chưa có đồng bộ tài khoản hoặc chấm điểm tự động. Hai tab Practice answers và Paper answers mặc định bị vô hiệu hóa; đáp án chưa mở cũng không xuất hiện trong tìm kiếm, điều hướng Previous/Next hoặc khi mở URL trực tiếp. Website không có nút tải DOCX, kể cả khi đã mở đáp án.
+
+Giữ DOCX trong `sources/` đã được `.gitignore` bỏ qua. Importer không sao chép DOCX vào `public/`; kiểm tra nội dung không yêu cầu file nguồn trên GitHub Actions. Vite chặn chạy/build nếu phát hiện DOCX trong `public/`, vì mọi file ở đó sẽ được công khai. Trường `source` trong JSON chỉ ghi nhận đường dẫn nguồn cục bộ, không phải liên kết tải xuống.
 
 Để mở từng phần đáp án sau khi dạy xong, thêm ID vào `releasedAnswerSections` trong `src/content.ts`, rồi build lại. Ví dụ với Chapter 3:
 
@@ -46,7 +48,7 @@ export const releasedAnswerSections: Record<string, string[]> = {
 
 Thêm `"section-15"` vào cùng danh sách để mở cả Paper answers. ID của các chương khác nằm trong JSON tương ứng tại `src/content/`. Việc mở đáp án do giáo viên cấu hình, không tự mở theo tiến độ của học sinh.
 
-Đây là khóa hiển thị trên website tĩnh, không phải kiểm soát truy cập: nội dung đáp án vẫn nằm trong bundle và file DOCX vẫn có thể tải nếu biết URL trực tiếp. Cần loại đáp án khỏi bản phát hành nếu muốn giữ kín hoàn toàn.
+Đây là khóa hiển thị trên website tĩnh, không phải kiểm soát truy cập: nội dung đáp án vẫn nằm trong bundle và trong `src/content/*.json` nếu repository công khai. Việc ngừng phát hành DOCX không bảo vệ các đáp án này. Cần loại đáp án khỏi bản phát hành và bảo vệ dữ liệu nguồn nếu muốn giữ kín hoàn toàn.
 
 ## Deploy GitHub Pages
 
@@ -91,8 +93,7 @@ src/
   content/             JSON chứa nội dung chương
 public/
   content/             Hình minh họa theo chương
-  downloads/           DOCX để tải từ website
-sources/               DOCX đầu vào để import lại
+sources/               DOCX đầu vào để import lại, chỉ giữ cục bộ và được Git bỏ qua
 scripts/               Import và kiểm tra nội dung
 .github/workflows/     Build và deploy GitHub Pages
 AGENTS.md              Quy tắc cho Codex
